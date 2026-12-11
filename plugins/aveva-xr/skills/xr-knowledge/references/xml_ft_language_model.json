@@ -1,0 +1,474 @@
+{
+  "schemaVersion": "1.0",
+  "sourceFrameworkRelease": "5.3.0",
+  "supportedFrameworkLine": "5.3.x",
+  "sourceRevision": "a0026903ec6745e10d0f32c35d4a91a187f747e3",
+  "lastVerifiedAt": "2026-08-21",
+  "targets": [
+    {
+      "id": "neko",
+      "label": "Neko Viewer"
+    },
+    {
+      "id": "nx-windows",
+      "label": "NX Windows"
+    },
+    {
+      "id": "wasm",
+      "label": "WASM"
+    },
+    {
+      "id": "android",
+      "label": "Android"
+    },
+    {
+      "id": "ios",
+      "label": "iOS"
+    }
+  ],
+  "fieldTypes": [
+    "dstring",
+    "mdouble",
+    "mdstring",
+    "mfloat",
+    "mstring",
+    "mvec2",
+    "mvec3",
+    "mvec4",
+    "sbinary",
+    "sbool",
+    "sdatetime",
+    "sdouble",
+    "senum",
+    "sevent",
+    "sfloat",
+    "sfunction",
+    "sint",
+    "sjson",
+    "smatrix",
+    "squat",
+    "sscriptmethod",
+    "sscriptvariable",
+    "sstack",
+    "sstring",
+    "stable",
+    "svec2",
+    "svec3",
+    "svec4"
+  ],
+  "elements": {
+    "ft": {
+      "description": "Root element for an XR FT XML script or graphic context.",
+      "fields": [
+        {
+          "name": "type",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Document kind, for example script or graphiccontext."
+        },
+        {
+          "name": "version",
+          "type": "sstring",
+          "use": "optional",
+          "description": "FT document format version."
+        }
+      ]
+    },
+    "define": {
+      "description": "Declares a parse-time define.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Unique define name."
+        },
+        {
+          "name": "variable",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Alternative define name."
+        },
+        {
+          "name": "type",
+          "type": "sstring",
+          "use": "optional",
+          "default": "sstring",
+          "description": "Define value type."
+        },
+        {
+          "name": "value",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Define value."
+        },
+        {
+          "name": "overwrite",
+          "type": "sbool",
+          "use": "optional",
+          "description": "Allow a previous value to be replaced.",
+          "enumValues": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "name": "resolve",
+          "type": "sbool",
+          "use": "optional",
+          "description": "Resolve the value at parse time.",
+          "enumValues": [
+            "true",
+            "false"
+          ]
+        }
+      ]
+    },
+    "include": {
+      "description": "Includes an XML FT script or an XRS script from GameData/Logic.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Path relative to GameData/Logic."
+        },
+        {
+          "name": "mandatory",
+          "type": "sbool",
+          "use": "optional",
+          "default": "true",
+          "description": "Fail when the target file is missing.",
+          "enumValues": [
+            "true",
+            "false"
+          ]
+        }
+      ]
+    },
+    "route": {
+      "description": "Connects a source field or event to a target field or method.",
+      "fields": [
+        {
+          "name": "from",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Source field or event."
+        },
+        {
+          "name": "to",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Target field or method."
+        },
+        {
+          "name": "condition",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Condition evaluated before routing."
+        },
+        {
+          "name": "value",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Value passed to the target."
+        },
+        {
+          "name": "resolve",
+          "type": "sbool",
+          "use": "optional",
+          "description": "Resolve the value before routing.",
+          "enumValues": [
+            "true",
+            "false"
+          ]
+        }
+      ]
+    },
+    "delroute": {
+      "description": "Removes a route.",
+      "fields": [
+        {
+          "name": "from",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Source field or event."
+        },
+        {
+          "name": "to",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Target field or method."
+        }
+      ]
+    },
+    "patch": {
+      "description": "Updates fields on an existing node.",
+      "allowUnknownAttributes": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Name of the node to update."
+        },
+        {
+          "name": "postLink",
+          "type": "sbool",
+          "use": "optional",
+          "description": "Apply the patch after links are resolved.",
+          "enumValues": [
+            "true",
+            "false"
+          ]
+        }
+      ]
+    },
+    "share": {
+      "description": "Shares a field value.",
+      "fields": [
+        {
+          "name": "field",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Field to share."
+        },
+        {
+          "name": "direction",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Share direction."
+        },
+        {
+          "name": "statezero",
+          "type": "sstring",
+          "use": "optional",
+          "description": "State-zero value."
+        },
+        {
+          "name": "refreshTime",
+          "type": "sfloat",
+          "use": "optional",
+          "description": "Refresh interval."
+        },
+        {
+          "name": "tolerance",
+          "type": "sfloat",
+          "use": "optional",
+          "description": "Change tolerance."
+        }
+      ]
+    },
+    "delshare": {
+      "description": "Removes a shared field.",
+      "fields": [
+        {
+          "name": "field",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Shared field to remove."
+        }
+      ]
+    },
+    "stream": {
+      "description": "Streams a field value.",
+      "fields": [
+        {
+          "name": "field",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Field to stream."
+        },
+        {
+          "name": "direction",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Stream direction."
+        }
+      ]
+    },
+    "namespace": {
+      "description": "Sets an XML script namespace.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Namespace name."
+        }
+      ]
+    },
+    "private": {
+      "description": "Marks following declarations as private.",
+      "fields": []
+    },
+    "deftemplate": {
+      "description": "Declares a reusable XML template.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Template name."
+        }
+      ]
+    },
+    "usetemplate": {
+      "description": "Expands a previously declared XML template.",
+      "allowUnknownAttributes": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Template name."
+        }
+      ]
+    },
+    "defmodule": {
+      "description": "Declares a reusable module definition.",
+      "allowUnknownAttributes": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Module definition name."
+        }
+      ]
+    },
+    "module": {
+      "description": "Instantiates a module definition.",
+      "allowUnknownAttributes": true,
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Module instance name."
+        },
+        {
+          "name": "moduleType",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Module type."
+        },
+        {
+          "name": "version",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Required module version."
+        },
+        {
+          "name": "pak",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Module package."
+        }
+      ]
+    },
+    "ifdef": {
+      "description": "Includes children when a define exists.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Define name."
+        }
+      ]
+    },
+    "ifndef": {
+      "description": "Includes children when a define does not exist.",
+      "fields": [
+        {
+          "name": "name",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Define name."
+        }
+      ]
+    },
+    "if": {
+      "description": "Evaluates a condition during XML preprocessing.",
+      "fields": [
+        {
+          "name": "condition",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Preprocess condition."
+        }
+      ]
+    },
+    "setdefault": {
+      "description": "Defines default parameters for following nodes.",
+      "allowUnknownAttributes": true,
+      "fields": []
+    },
+    "plugin": {
+      "description": "Loads an XR plugin.",
+      "fields": [
+        {
+          "name": "file",
+          "type": "sstring",
+          "use": "mandatory",
+          "description": "Plugin file."
+        },
+        {
+          "name": "signature",
+          "type": "sstring",
+          "use": "optional",
+          "description": "Plugin signature."
+        }
+      ]
+    }
+  },
+  "commandStatements": {
+    "changecontext": "Changes the active context.",
+    "addcontext": "Adds a context.",
+    "delcontext": "Removes a context.",
+    "setfield": "Sets a node field.",
+    "fluid": "Runs a fluid action.",
+    "setrenderpriority": "Changes render priority.",
+    "meshchangetexture": "Changes a mesh texture.",
+    "waterdrop": "Creates a water drop effect.",
+    "launch": "Launches an application action.",
+    "exit": "Exits the application.",
+    "break": "Breaks the current loop.",
+    "return": "Returns from the command.",
+    "debug": "Writes a debug message.",
+    "log": "Writes a log message.",
+    "if": "Runs children when a condition is true.",
+    "writefile": "Writes a file.",
+    "writefield": "Writes a field.",
+    "readfield": "Reads a field.",
+    "setalias": "Sets an alias.",
+    "local": "Declares a local variable.",
+    "setlocal": "Sets a local variable.",
+    "while": "Runs children while a condition is true.",
+    "else": "Runs children when the preceding condition is false.",
+    "setskyparam": "Sets a sky parameter.",
+    "execute": "Invokes an XRS method.",
+    "matrixinit": "Initializes a matrix.",
+    "setmatrix": "Sets a matrix value.",
+    "setvector": "Sets a vector value.",
+    "createnode": "Creates a runtime node.",
+    "deletenode": "Deletes a runtime node.",
+    "createroute": "Creates a route.",
+    "createshare": "Creates a share.",
+    "deleteshare": "Deletes a share.",
+    "assert": "Checks a condition.",
+    "set": "Sets a value.",
+    "copy": "Copies a value.",
+    "modify": "Modifies a value.",
+    "for": "Runs a counted loop.",
+    "texturetobinary": "Converts a texture to binary data.",
+    "binarytotexture": "Converts binary data to a texture.",
+    "delroute": "Removes a route."
+  },
+  "coroutineOnlyStatements": {
+    "label": "Declares a coroutine jump target.",
+    "wait": "Waits until a condition no longer holds.",
+    "goto": "Jumps to a coroutine label."
+  }
+}

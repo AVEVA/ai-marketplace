@@ -14,6 +14,7 @@ groups capabilities for a product or area of work.
 | Plugin | Purpose |
 | --- | --- |
 | [unified-engineering](./plugins/unified-engineering/README.md) | Skills and agents for AVEVA Unified Engineering customization and add-in development |
+| [aveva-xr](./plugins/aveva-xr/README.md) | XR Expert agent and skills for AVEVA XR project development and validation |
 
 The `unified-engineering` plugin includes eight skills, the Unified Engineering
 Customization Manager agent, add-in templates, skill-owned PowerShell scripts, and
@@ -37,10 +38,11 @@ Start Claude Code in this repository, then run:
 ```text
 /plugin marketplace add .
 /plugin install unified-engineering@ai-marketplace
+/plugin install aveva-xr@ai-marketplace
 ```
 
-Both clients use the same bundled skills and agents. The Unified Engineering
-plugin's Windows, PowerShell, and UE prerequisites still apply.
+Both clients use the same bundled skills and agents. See the selected plugin's
+README for prerequisites.
 
 ## Repository Structure
 
@@ -49,6 +51,12 @@ ai-marketplace/
   .claude-plugin/marketplace.json
   .github/plugin/marketplace.json
   plugins/
+    aveva-xr/
+      .claude-plugin/plugin.json
+      .github/plugin/plugin.json
+      README.md
+      agents/
+      skills/
     unified-engineering/
       .claude-plugin/plugin.json
       .github/plugin/plugin.json
@@ -57,6 +65,9 @@ ai-marketplace/
       skills/
   tests/
     Invoke-PesterTests.ps1
+    aveva-xr/
+      agents/
+      skills/
     unified-engineering/
       skills/
 ```

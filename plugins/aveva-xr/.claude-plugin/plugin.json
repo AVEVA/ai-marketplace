@@ -1,0 +1,12 @@
+{
+  "name": "aveva-xr",
+  "description": "AVEVA XR - Agent and skills supporting XR technology and XR development workflows",
+  "version": "1.0.0",
+  "author": {
+    "name": "AVEVA"
+  },
+  "keywords": [
+    "aveva",
+    "xr"
+  ]
+}
