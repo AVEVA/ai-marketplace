@@ -14,6 +14,12 @@
       "source": "unified-engineering",
       "description": "Skills and agents for AVEVA Unified Engineering, including customization and add-in development",
       "version": "1.0.0"
+    },
+    {
+      "name": "aveva-xr",
+      "source": "aveva-xr",
+      "description": "AVEVA XR - Agent and skills supporting XR technology and XR development workflows",
+      "version": "1.0.0"
     }
   ]
 }

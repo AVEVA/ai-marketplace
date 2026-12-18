@@ -16,5 +16,9 @@
 # Tests for AVEVA Unified Engineering plugin
 /tests/unified-engineering/ stuart.smith@aveva.com david.nolan@aveva.com
 
+# Plugin and tests: AVEVA XR
+/plugins/aveva-xr/ niccolo.mangiarotti@aveva.com
+/tests/aveva-xr/ niccolo.mangiarotti@aveva.com
+
 # GitHub workflows, marketplace metadata, and automation
 /.github/ stuart.smith@aveva.com dale.bennett@aveva.com
